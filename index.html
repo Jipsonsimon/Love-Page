@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Love You ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff4d6d, #ffb3c1);
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card {
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(0,0,0,0.25);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      animation: fadeIn 1.5s ease-in-out;
+      position: relative;
+      z-index: 2;
+      max-width: 320px;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin: 10px 0;
+    }
+
+    p {
+      font-size: 1.1em;
+      margin-top: 10px;
+    }
+
+    .heart {
+      font-size: 4em;
+      animation: beat 1s infinite;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1em;
+      background: white;
+      color: #ff4d6d;
+      font-weight: bold;
+      margin-right: 5px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .hidden {
+      display: none;
+      margin-top: 15px;
+      font-size: 1.2em;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart-float {
+      position: absolute;
+      color: white;
+      animation: floatUp 6s linear infinite;
+      font-size: 20px;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-10vh); }
+    }
+
+    .proposal {
+      display: none;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="heart">❤️</div>
+    <h1>I Love You</h1>
+    <p>Click below 💕</p>
+
+    <button onclick="revealLove()">Reveal 💖</button>
+
+    <div class="hidden" id="message"></div>
+
+    <div class="proposal" id="proposal">
+      <p>Will you be mine forever? 💍</p>
+      <button onclick="yesAnswer()">Yes 💖</button>
+      <button onclick="noAnswer()" id="noBtn">No 💔</button>
+    </div>
+  </div>
+
+  <script>
+    function revealLove() {
+      let msg = document.getElementById('message');
+      let proposal = document.getElementById('proposal');
+
+      msg.innerHTML = "I Love You 💖";
+      msg.style.display = "block";
+      proposal.style.display = "block";
+
+      createHearts();
+    }
+
+    function yesAnswer() {
+      let msg = document.getElementById('message');
+      msg.innerHTML = "💖 She said YES! Forever together 💖";
+      createHearts();
+    }
+
+    function noAnswer() {
+      let noBtn = document.getElementById('noBtn');
+      let card = document.querySelector('.card');
+
+      let cardRect = card.getBoundingClientRect();
+
+      let padding = 20;
+      let maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      let maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      let x, y;
+
+      do {
+        x = Math.random() * maxX;
+        y = Math.random() * maxY;
+      } while (
+        x > cardRect.left - 50 && x < cardRect.right + 50 &&
+        y > cardRect.top - 50 && y < cardRect.bottom + 50
+      );
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.style.transition = "0.2s ease";
+      noBtn.style.transform = "rotate(" + (Math.random() * 30 - 15) + "deg) scale(1.05)";
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 20; i++) {
+        let heart = document.createElement('div');
+        heart.className = 'heart-float';
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (3 + Math.random() * 5) + 's';
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 7000);
+      }
+    }
+  </script>
+
+</body>
+</html>
